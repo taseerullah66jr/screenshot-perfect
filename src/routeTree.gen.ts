@@ -10,33 +10,76 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ExamAttemptIdRouteImport } from './routes/exam.$attemptId'
+import { Route as ResultAttemptIdRouteImport } from './routes/result.$attemptId'
+import { Route as ApiCronFinalizeExpiredRouteImport } from './routes/api/cron/finalize-expired'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamAttemptIdRoute = ExamAttemptIdRouteImport.update({
+  id: '/exam/$attemptId',
+  path: '/exam/$attemptId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultAttemptIdRoute = ResultAttemptIdRouteImport.update({
+  id: '/result/$attemptId',
+  path: '/result/$attemptId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronFinalizeExpiredRoute = ApiCronFinalizeExpiredRouteImport.update({
+  id: '/api/cron/finalize-expired',
+  path: '/api/cron/finalize-expired',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/exam/$attemptId': typeof ExamAttemptIdRoute
+  '/result/$attemptId': typeof ResultAttemptIdRoute
+  '/api/cron/finalize-expired': typeof ApiCronFinalizeExpiredRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/exam/$attemptId': typeof ExamAttemptIdRoute
+  '/result/$attemptId': typeof ResultAttemptIdRoute
+  '/api/cron/finalize-expired': typeof ApiCronFinalizeExpiredRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/exam/$attemptId': typeof ExamAttemptIdRoute
+  '/result/$attemptId': typeof ResultAttemptIdRoute
+  '/api/cron/finalize-expired': typeof ApiCronFinalizeExpiredRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/exam/$attemptId'
+    | '/result/$attemptId'
+    | '/api/cron/finalize-expired'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/exam/$attemptId'
+    | '/result/$attemptId'
+    | '/api/cron/finalize-expired'
+  id:
+    | '__root__'
+    | '/'
+    | '/exam/$attemptId'
+    | '/result/$attemptId'
+    | '/api/cron/finalize-expired'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExamAttemptIdRoute: typeof ExamAttemptIdRoute
+  ResultAttemptIdRoute: typeof ResultAttemptIdRoute
+  ApiCronFinalizeExpiredRoute: typeof ApiCronFinalizeExpiredRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +91,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exam/$attemptId': {
+      id: '/exam/$attemptId'
+      path: '/exam/$attemptId'
+      fullPath: '/exam/$attemptId'
+      preLoaderRoute: typeof ExamAttemptIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/result/$attemptId': {
+      id: '/result/$attemptId'
+      path: '/result/$attemptId'
+      fullPath: '/result/$attemptId'
+      preLoaderRoute: typeof ResultAttemptIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/finalize-expired': {
+      id: '/api/cron/finalize-expired'
+      path: '/api/cron/finalize-expired'
+      fullPath: '/api/cron/finalize-expired'
+      preLoaderRoute: typeof ApiCronFinalizeExpiredRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExamAttemptIdRoute: ExamAttemptIdRoute,
+  ResultAttemptIdRoute: ResultAttemptIdRoute,
+  ApiCronFinalizeExpiredRoute: ApiCronFinalizeExpiredRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
